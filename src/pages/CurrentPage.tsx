@@ -9,9 +9,16 @@ import {
   FileText,
   BarChart3,
   BookOpen,
+  Mail,
+  Globe,
+  Phone,
+  MapPin,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Instagram,
 } from "lucide-react";
 import { useState } from "react";
-
 type Article = {
   title: string;
   authors: string[];
@@ -20,6 +27,49 @@ type Article = {
   doi: string;
   pdfDownloads: number;
 };
+
+const articles: Article[] = [
+  {
+    title:
+      "Enhancing Collaborative Teaching Through Developing Website-Based Learning Materials for Lecturers at Makassar Aviation Polytechnic",
+    authors: [
+      "Sukarnoto",
+      "Moch. Rifai",
+      "Ahmad Fudholi",
+      "Rusman Rusman",
+      "Heru Prasetyo",
+      "Fachrurrazi Burhanuddin",
+    ],
+    pages: "1–12",
+    abstractViews: 165,
+    doi: "10.21831/elinvo.v10i1.77716",
+    pdfDownloads: 107,
+  },
+  {
+    title:
+      "Developing the Integrated Control Systems Media for Enhancing the Electrification Competency of Electric Railway Drive",
+    authors: ["Rizqi Ervani"],
+    pages: "13–29",
+    abstractViews: 105,
+    doi: "10.21831/elinvo.v10i1.78039",
+    pdfDownloads: 85,
+  },
+  {
+    title:
+      "Solar-Powered Organic Leaves Waste Shredder Machine with IoT-Based Monitoring Integration",
+    authors: [
+      "Isa Hafidz",
+      "Gilbert Wednestwo Samuel",
+      "Christian Jose Anto Kurniawan",
+      "Hernadimas Alfattah",
+      "Rifki Dwi Putranto",
+    ],
+    pages: "30–43",
+    abstractViews: 286,
+    doi: "10.21831/elinvo.v10i1.82364",
+    pdfDownloads: 180,
+  },
+];
 
 function Hero() {
   const location = useLocation();
@@ -50,28 +100,160 @@ function Hero() {
           </div>
         </div>
 
-        {/* ISSN + nav */}
+        {/* ISSN + NAVBAR */}
         <div className="flex flex-1 flex-col items-start justify-end gap-3 md:items-end">
+          {/* ISSN */}
           <div className="text-[11px] text-sky-100">
             <div>ISSN 2477-2399 (Online)</div>
             <div>ISSN 2580-6424 (Print)</div>
           </div>
+
+          {/* Navbar */}
           <nav className="flex flex-wrap gap-2 text-xs">
-            {navItems.map((item) => (
-              <Link key={item.path} to={item.path}>
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+
+              return (
                 <Button
-                  variant={location.pathname === item.path ? "secondary" : "ghost"}
+                  key={item.path}
+                  asChild
                   size="sm"
-                  className="h-7 rounded-full px-3 text-[11px] text-white/90 hover:bg-white/20 hover:text-white"
+                  variant={isActive ? "secondary" : "ghost"}
+                  className={`h-7 rounded-full px-3 text-[11px] transition
+                    text-white/90 hover:bg-white/20 hover:text-white
+                    ${
+                      isActive
+                        ? "bg-white/25 text-white shadow-sm border border-white/40"
+                        : ""
+                    }`}
                 >
-                  {item.label.toUpperCase()}
+                  <Link to={item.path}>{item.label.toUpperCase()}</Link>
                 </Button>
-              </Link>
-            ))}
+              );
+            })}
           </nav>
         </div>
       </div>
     </header>
+  );
+}
+
+function CurrentIssue() {
+  return (
+    <Card>
+      <CardHeader className="space-y-2">
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-sm font-semibold">
+            Current Issue
+          </CardTitle>
+          <Badge variant="outline" className="text-[10px]">
+            Vol. 10 No. 1 · 2025
+          </Badge>
+        </div>
+        <div className="text-[11px] text-muted-foreground">
+          PUBLISHED: 2025-06-24
+        </div>
+        <div className="text-[11px] text-muted-foreground">
+          DOI: 10.21831/elinvo.v10i1
+        </div>
+        <Separator />
+        <div className="flex items-center gap-2 pt-1 text-xs text-muted-foreground">
+          <BookOpen className="h-3 w-3" />
+          <span className="font-medium text-foreground">Articles</span>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-3">
+        {articles.map((article) => (
+          <div
+            key={article.doi}
+            className="rounded-md border bg-card/60 p-3 text-xs shadow-sm space-y-2"
+          >
+            {/* BARIS ATAS: judul + pages badge */}
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <Button
+                  variant="link"
+                  className="h-auto p-0 text-left w-full block group"
+                >
+                  <span
+                    className="text-[13px] font-semibold leading-snug text-sky-700 group-hover:underline inline-block max-w-full"
+                    style={{
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis'
+                    }}
+                  >
+                    {article.title}
+                  </span>
+                </Button>
+                <p
+                  className="mt-1 text-[11px] text-muted-foreground"
+                  style={{
+                    display: '-webkit-box',
+                    WebkitLineClamp: 1,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis'
+                  }}
+                >
+                  {article.authors.join(", ")}
+                </p>
+              </div>
+
+              <Badge
+                variant="outline"
+                className="shrink-0 text-[10px] leading-none"
+              >
+                {article.pages}
+              </Badge>
+            </div>
+
+            {/* BARIS TENGAH: views + downloads */}
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+              <div className="flex items-center gap-1">
+                <FileText className="h-3 w-3" />
+                <span>Abstract views: {article.abstractViews}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <BarChart3 className="h-3 w-3" />
+                <span>PDF downloads: {article.pdfDownloads}</span>
+              </div>
+            </div>
+
+            {/* DOI */}
+            <div className="text-[11px]">
+              DOI:{" "}
+              <Button
+                variant="link"
+                className="h-auto p-0 break-all font-medium text-sky-700 hover:underline"
+              >
+                {article.doi}
+              </Button>
+            </div>
+
+            {/* BARIS BAWAH: citations + PDF button */}
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <Badge
+                variant="outline"
+                className="text-[10px] font-normal text-muted-foreground"
+              >
+                Citations: 0
+              </Badge>
+              <Button
+                size="sm"
+                className="h-7 gap-1 rounded-full px-3 text-[11px]"
+              >
+                <Download className="h-3 w-3" />
+                PDF
+              </Button>
+            </div>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -188,26 +370,172 @@ function RightSidebar() {
   );
 }
 
+// Komponen Footer
+function Footer() {
+  return (
+    <footer className="mt-12 border-t bg-gradient-to-r from-sky-50 via-white to-indigo-50">
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        {/* Bagian atas footer */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+          {/* Kolom 1: Tentang */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-600 text-sm font-bold text-white">
+                TH
+              </div>
+              <div>
+                <h3 className="font-bold text-sky-700">ThesisHub</h3>
+                <p className="text-[10px] text-muted-foreground">
+                  Jurnal Ilmiah
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Platform publikasi akademik untuk penelitian di bidang Elektronika, 
+              Informatika, dan Pendidikan Vokasi.
+            </p>
+            <div className="flex gap-2 pt-2">
+              <Button variant="outline" size="icon" className="h-8 w-8">
+                <Facebook className="h-3 w-3" />
+              </Button>
+              <Button variant="outline" size="icon" className="h-8 w-8">
+                <Twitter className="h-3 w-3" />
+              </Button>
+              <Button variant="outline" size="icon" className="h-8 w-8">
+                <Linkedin className="h-3 w-3" />
+              </Button>
+              <Button variant="outline" size="icon" className="h-8 w-8">
+                <Instagram className="h-3 w-3" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Kolom 2: Kontak */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold">Contact Us</h4>
+            <div className="space-y-2 text-xs text-muted-foreground">
+              <div className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3 w-3 text-sky-600" />
+                <span>
+                  Sleman<br />
+                  Yogyakarta 55281
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="h-3 w-3 text-sky-600" />
+                <span>journal@thesishub.ac.id</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="h-3 w-3 text-sky-600" />
+                <span>+62 xxx xxxxxx</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Kolom 3: Tautan Cepat */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold">Quick Links</h4>
+            <ul className="space-y-1 text-xs text-muted-foreground">
+              <li>
+                <Link to="/about" className="hover:text-sky-700 hover:underline">
+                  About the Journal
+                </Link>
+              </li>
+              <li>
+                <Link to="/archives" className="hover:text-sky-700 hover:underline">
+                  Archives
+                </Link>
+              </li>
+              <li>
+                <Link to="/submission" className="hover:text-sky-700 hover:underline">
+                  Submission Guidelines
+                </Link>
+              </li>
+              <li>
+                <Link to="/editorial-team" className="hover:text-sky-700 hover:underline">
+                  Editorial Team
+                </Link>
+              </li>
+              <li>
+                <Link to="/reviewers" className="hover:text-sky-700 hover:underline">
+                  Reviewers
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Kolom 4: Indexing & Partner */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold">Indexed In</h4>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Globe className="h-3 w-3 text-sky-600" />
+                <span className="text-xs font-medium">Sinta (S2)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Globe className="h-3 w-3 text-sky-600" />
+                <span className="text-xs font-medium">DOAJ</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Globe className="h-3 w-3 text-sky-600" />
+                <span className="text-xs font-medium">Google Scholar</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Globe className="h-3 w-3 text-sky-600" />
+                <span className="text-xs font-medium">Crossref</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <Separator className="my-6" />
+
+        {/* Bagian bawah footer */}
+        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="text-center text-xs text-muted-foreground md:text-left">
+            <p>
+              © {new Date().getFullYear()} ThesisHub - Journal of Electronics, 
+              Informatics, and Vocational Education. All rights reserved.
+            </p>
+            <p className="mt-1">
+              ISSN 2477-2399 (Online) • ISSN 2580-6424 (Print)
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4 text-xs">
+            <Link to="/privacy-policy" className="text-muted-foreground hover:text-sky-700 hover:underline">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="text-muted-foreground hover:text-sky-700 hover:underline">
+              Terms of Service
+            </Link>
+            <Link to="/ethics" className="text-muted-foreground hover:text-sky-700 hover:underline">
+              Publication Ethics
+            </Link>
+            <Link to="/sitemap" className="text-muted-foreground hover:text-sky-700 hover:underline">
+              Sitemap
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export default function CurrentPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Hero />
-      <div className="mx-auto max-w-6xl px-4 py-6">
-        <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-          {/* Main content */}
-          <div>
-            <h2 className="text-2xl font-bold mb-4">Current Issue</h2>
-            <p className="text-muted-foreground">
-              Content will be displayed here...
-            </p>
+      <main className="flex-1">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1.2fr)]">
+          <div className="space-y-6">
+            
+            <CurrentIssue />
           </div>
-          
-          {/* Sidebar */}
-          <aside>
-            <RightSidebar />
-          </aside>
+          <RightSidebar />
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }
