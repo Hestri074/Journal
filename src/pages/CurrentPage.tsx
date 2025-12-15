@@ -370,7 +370,6 @@ function RightSidebar() {
   );
 }
 
-// Komponen Footer
 function Footer() {
   return (
     <footer className="mt-12 border-t bg-gradient-to-r from-sky-50 via-white to-indigo-50">
@@ -524,7 +523,7 @@ function Footer() {
 
 export default function CurrentPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex min-h-screen flex-col bg-muted/30 text-foreground">
       <Hero />
       <main className="flex-1">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1.2fr)]">

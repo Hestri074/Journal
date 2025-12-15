@@ -5,6 +5,8 @@ import DashboardPage from "@/pages/DashboardPage";
 import UsersPage from "@/pages/UserPage";
 import CurrentPage from "./pages/CurrentPage";
 import ArchivesPage from "./pages/ArchivesPage";
+import AnnouncementsPage from "./pages/AnnouncementsPage";
+import AnnouncementViewPage from "./pages/AnnouncementViewPage";
 
 export default function App() {
   return (
@@ -18,6 +20,10 @@ export default function App() {
 
         {/* Archives Page */}
         <Route path="/archives" element={<ArchivesPage />} />
+
+        {/* Announcements Page */}
+        <Route path="/announcements" element={<AnnouncementsPage />} />
+        <Route path="/announcement/view/:id" element={<AnnouncementViewPage />} />
 
         {/* Halaman dashboard lama (TweakDash style) */}
         <Route path="/dashboard" element={<DashboardPage />} />
